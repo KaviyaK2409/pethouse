@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetHouse – Adopt a Pet</title>
+  <meta name="description" content="PetHouse: meet dogs and cats waiting for a home, filter by type and age, and apply to adopt online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 4 26v34h56V26z' fill='%23ffc53d'/%3E%3Ccircle cx='32' cy='42' r='8' fill='%231f1a14'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#pets">Skip to pets</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="top" id="top">
+    <a class="logo" href="#top" aria-label="PetHouse home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 3 21h6v23h30V21h6z" fill="var(--sun)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><g fill="var(--ink)"><ellipse cx="24" cy="34" rx="6" ry="5"/><circle cx="16.5" cy="27" r="2.6"/><circle cx="21" cy="23" r="2.6"/><circle cx="27" cy="23" r="2.6"/><circle cx="31.5" cy="27" r="2.6"/></g></svg>
+      <span>PetHouse</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#pets">Meet the pets</a>
+      <a href="#match">Find my match</a>
+      <a href="#how">How it works</a>
+      <a class="btn small" href="#adopt">Adopt</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero band">
+    <div class="hero-text">
+      <h1>Every pet here is waiting for one person. Maybe it’s you.</h1>
+      <p class="lead">PetHouse is a small rescue shelter in Chennai. Browse our dogs and cats, watch their meet-me clips, and apply to adopt in under five minutes.</p>
+      <div class="hero-cta">
+        <a class="btn big" href="#pets">Meet the pets</a>
+        <a class="btn big ghost" href="#match">Take the match quiz</a>
+      </div>
+      <ul class="stats" id="stats" aria-label="Shelter numbers"></ul>
+    </div>
+    <figure class="hero-pic">
+      <div class="house">
+        <video id="heroVideo" src="assets/video/hero.mp4" poster="assets/img/hero-poster.jpg" autoplay muted loop playsinline aria-label="Montage of pets waiting for adoption"></video>
+      </div>
+      <div class="hang" aria-hidden="true"><span class="ring"></span><span class="disc" id="heroTag">20<small>waiting</small></span></div>
+      <figcaption>Mango, Oreo, Luna, Peanut, Biscuit and Rangoli, filmed at the shelter</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ PETS ============ -->
+  <section class="band pets" id="pets" aria-labelledby="pets-h">
+    <div class="sec-head">
+      <h2 id="pets-h">Meet the pets</h2>
+      <p><span class="hint-hover">Hover a photo to see them move. </span><span class="hint-touch">Tap a photo to watch their clip. </span>Open <b>Watch &amp; meet</b> for the full profile.</p>
+    </div>
+
+    <form class="toolbar" id="filters" role="search" aria-label="Filter pets">
+      <label class="search">
+        <span class="sr">Search by name or breed</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="q" placeholder="Search name or breed…" autocomplete="off">
+      </label>
+
+      <fieldset class="seg" aria-label="Pet type">
+        <legend class="sr">Pet type</legend>
+        <label><input type="radio" name="type" value="all" checked><span>All</span></label>
+        <label><input type="radio" name="type" value="dog"><span>Dogs</span></label>
+        <label><input type="radio" name="type" value="cat"><span>Cats</span></label>
+      </fieldset>
+
+      <fieldset class="chips" aria-label="Age">
+        <legend class="sr">Age</legend>
+        <label><input type="radio" name="age" value="all" checked><span>Any age</span></label>
+        <label><input type="radio" name="age" value="baby"><span>Puppy / kitten <small>&lt;1 yr</small></span></label>
+        <label><input type="radio" name="age" value="young"><span>Young <small>1–3</small></span></label>
+        <label><input type="radio" name="age" value="adult"><span>Adult <small>3–7</small></span></label>
+        <label><input type="radio" name="age" value="senior"><span>Senior <small>7+</small></span></label>
+      </fieldset>
+
+      <div class="selects">
+        <label>Gender
+          <select id="gender"><option value="all">Any</option><option value="female">Female</option><option value="male">Male</option></select>
+        </label>
+        <label>Size
+          <select id="size"><option value="all">Any</option><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="new">Newest arrivals</option>
+            <option value="young">Youngest first</option>
+            <option value="old">Oldest first</option>
+            <option value="wait">Waiting longest</option>
+            <option value="name">Name A–Z</option>
+            <option value="match" disabled>Best match</option>
+          </select>
+        </label>
+        <label class="toggle"><input type="checkbox" id="favOnly"><span>Saved only <b id="favCount">0</b></span></label>
+      </div>
+    </form>
+
+    <div class="result-bar">
+      <p id="count" aria-live="polite">Showing all pets</p>
+      <button type="button" class="link" id="reset" hidden>Clear filters</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 8 10 44h12v38h76V44h12z" fill="var(--sun-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M48 82V60a12 12 0 0 1 24 0v22" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></svg>
+      <h3>No pets match those filters</h3>
+      <p>Try a different age or type. New friends arrive every week.</p>
+      <button type="button" class="btn" id="reset2">Show all pets</button>
+    </div>
+  </section>
+
+  <!-- ============ MATCH QUIZ ============ -->
+  <section class="band match" id="match" aria-labelledby="match-h">
+    <div class="match-intro">
+      <h2 id="match-h">Not sure who to pick? Find your match.</h2>
+      <p>Answer four quick questions. We score every pet on energy, space and family fit, then sort the gallery so your best matches come first.</p>
+    </div>
+    <form class="quiz" id="quiz">
+      <fieldset><legend>Where do you live?</legend>
+        <label><input type="radio" name="home" value="flat" required><span>Flat / apartment</span></label>
+        <label><input type="radio" name="home" value="house"><span>House with a yard</span></label>
+      </fieldset>
+      <fieldset><legend>How active are you?</legend>
+        <label><input type="radio" name="active" value="1" required><span>Calm, home body</span></label>
+        <label><input type="radio" name="active" value="2"><span>Daily walks</span></label>
+        <label><input type="radio" name="active" value="3"><span>Runner / very active</span></label>
+      </fieldset>
+      <fieldset><legend>Children at home?</legend>
+        <label><input type="radio" name="kids" value="yes" required><span>Yes</span></label>
+        <label><input type="radio" name="kids" value="no"><span>No</span></label>
+      </fieldset>
+      <fieldset><legend>Other pets at home?</legend>
+        <label><input type="radio" name="others" value="yes" required><span>Yes</span></label>
+        <label><input type="radio" name="others" value="no"><span>No</span></label>
+      </fieldset>
+      <div class="quiz-go">
+        <button class="btn big" type="submit">Show my matches</button>
+        <p class="quiz-msg" id="quizMsg" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="band how" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How adoption works</h2>
+    <ol class="steps">
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="m40 40 14 14"/></svg><h3>Browse</h3><p>Filter by type and age, watch each pet’s clip and save your favourites.</p></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="36" height="48" rx="5"/><path d="M22 22h20M22 32h20M22 42h12"/></svg><h3>Apply</h3><p>Fill in the short adoption form. It checks your details as you type.</p></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S10 40 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 16-22 30-22 30z"/></svg><h3>Meet</h3><p>Visit the shelter on your chosen date and spend time with your pet.</p></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 6 30h8v26h36V30h8z"/><path d="M26 56V42h12v14"/></svg><h3>Go home</h3><p>Sign the adoption papers, collect the vaccination card and start your new life together.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ ADOPTION FORM ============ -->
+  <section class="band adopt" id="adopt" aria-labelledby="adopt-h">
+    <div class="adopt-wrap">
+      <div class="adopt-side">
+        <h2 id="adopt-h">Adoption application</h2>
+        <p>All fields are required unless marked optional. We check your answers as you go, so you can fix anything before you submit.</p>
+        <div class="chosen" id="chosen" aria-live="polite">
+          <div class="chosen-empty">Pick a pet in the form, or press <b>Adopt</b> on any profile.</div>
+        </div>
+      </div>
+
+      <form class="form" id="adoptForm" novalidate>
+        <div class="err-summary" id="errSummary" tabindex="-1" hidden>
+          <h3>Please fix <span id="errN"></span> before submitting</h3>
+          <ul id="errList"></ul>
+        </div>
+
+        <div class="field">
+          <label for="pet">Pet you want to adopt</label>
+          <select id="pet" name="pet" aria-describedby="pet-e"><option value="">Choose a pet…</option></select>
+          <p class="err" id="pet-e"></p>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" autocomplete="name" aria-describedby="fullName-e">
+            <p class="err" id="fullName-e"></p>
+          </div>
+          <div class="field">
+            <label for="age">Your age</label>
+            <input id="age" name="age" type="number" inputmode="numeric" min="18" max="100" aria-describedby="age-h age-e">
+            <p class="hint" id="age-h">You must be 18 or older to adopt.</p>
+            <p class="err" id="age-e"></p>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-e">
+            <p class="err" id="email-e"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="98765 43210" aria-describedby="phone-h phone-e">
+            <p class="hint" id="phone-h">10-digit Indian mobile, +91 optional.</p>
+            <p class="err" id="phone-e"></p>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" name="city" autocomplete="address-level2" aria-describedby="city-e">
+            <p class="err" id="city-e"></p>
+          </div>
+          <div class="field">
+            <label for="visit">Preferred visit date</label>
+            <input id="visit" name="visit" type="date" aria-describedby="visit-h visit-e">
+            <p class="hint" id="visit-h">Tue–Sun, within the next 60 days.</p>
+            <p class="err" id="visit-e"></p>
+          </div>
+        </div>
+
+        <fieldset class="field radios" id="homeSet" aria-describedby="home-e">
+          <legend>Type of home</legend>
+          <label><input type="radio" name="home" value="Apartment"><span>Apartment</span></label>
+          <label><input type="radio" name="home" value="Independent house"><span>Independent house</span></label>
+          <label><input type="radio" name="home" value="Farm / large plot"><span>Farm / large plot</span></label>
+          <p class="err" id="home-e"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="experience">Pets you have had before <span class="opt">(optional)</span></label>
+          <input id="experience" name="experience" placeholder="e.g. Grew up with two Indie dogs">
+        </div>
+
+        <div class="field">
+          <label for="reason">Why do you want to adopt this pet?</label>
+          <textarea id="reason" name="reason" rows="4" maxlength="500" aria-describedby="reason-h reason-e"></textarea>
+          <p class="hint" id="reason-h"><span id="reasonCount">0</span>/500 characters, at least 30.</p>
+          <p class="err" id="reason-e"></p>
+        </div>
+
+        <div class="field check">
+          <label><input type="checkbox" id="agree" name="agree" aria-describedby="agree-e"><span>I agree to a home visit and to care for this pet for its whole life.</span></label>
+          <p class="err" id="agree-e"></p>
+        </div>
+
+        <button class="btn big full" type="submit">Submit application</button>
+        <p class="note">Demo site: your application is kept only in this browser. Nothing is sent anywhere.</p>
+      </form>
+
+      <div class="success" id="success" hidden tabindex="-1"></div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot band">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 3 21h6v23h30V21h6z" fill="var(--sun)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><g fill="#1f1a14"><ellipse cx="24" cy="34" rx="6" ry="5"/><circle cx="16.5" cy="27" r="2.6"/><circle cx="21" cy="23" r="2.6"/><circle cx="27" cy="23" r="2.6"/><circle cx="31.5" cy="27" r="2.6"/></g></svg><span>PetHouse</span></a>
+        <p>Rescue, care and rehoming for dogs and cats since 2019.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>Tuesday – Sunday, 10 am – 6 pm<br>Closed on Mondays for deep cleaning</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <p><a href="#pets">Meet the pets</a><br><a href="#match">Match quiz</a><br><a href="#adopt">Apply to adopt</a></p>
+      </div>
+    </div>
+    <p class="fine">PetHouse is a student project. The shelter, pet names and stories are sample content; photos come from open pet image datasets (see README).</p>
+  </footer>
+
+  <!-- ============ PET PROFILE DIALOG ============ -->
+  <dialog class="modal" id="modal" aria-labelledby="m-name">
+    <div class="modal-in" id="modalBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/pets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
